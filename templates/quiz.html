@@ -1,38 +1,47 @@
 {% extends "base.html" %}
 {% block content %}
 
-<form method="post" action="/result">
+<h5>Pergunta {{ current }} de {{ total }}</h5>
 
-{% for q in questions %}
-<div class="card mb-3 p-3">
-    <h5>{{ loop.index }}. {{ q[1] }}</h5>
-
-    <div class="form-check">
-        <input class="form-check-input" type="radio" name="q_{{ q[0] }}" value="a">
-        <label class="form-check-label">{{ q[2] }}</label>
+<div class="progress mb-3">
+    <div class="progress-bar progress-bar-striped progress-bar-animated"
+         style="width: {{ progress }}%">
+        {{ progress }}%
     </div>
-
-    <div class="form-check">
-        <input class="form-check-input" type="radio" name="q_{{ q[0] }}" value="b">
-        <label class="form-check-label">{{ q[3] }}</label>
-    </div>
-
-    <div class="form-check">
-        <input class="form-check-input" type="radio" name="q_{{ q[0] }}" value="c">
-        <label class="form-check-label">{{ q[4] }}</label>
-    </div>
-
-    <div class="form-check">
-        <input class="form-check-input" type="radio" name="q_{{ q[0] }}" value="d">
-        <label class="form-check-label">{{ q[5] }}</label>
-    </div>
-
-    <input type="hidden" name="c_q_{{ q[0] }}" value="{{ q[6] }}">
 </div>
-{% endfor %}
 
-<button class="btn btn-success w-100">Finalizar Prova</button>
+<div class="alert alert-warning text-center">
+    ⏱ Tempo restante: <span id="timer">60:00</span>
+</div>
 
+<form method="post" id="quizForm">
+    <div class="card p-4">
+        <h4>{{ q[1] }}</h4>
+
+        {% for key, text in [('a', q[2]), ('b', q[3]), ('c', q[4]), ('d', q[5])] %}
+        <div class="form-check">
+            <input class="form-check-input" type="radio" name="answer" value="{{ key }}" required>
+            <label class="form-check-label">{{ text }}</label>
+        </div>
+        {% endfor %}
+    </div>
+
+    <button class="btn btn-success w-100 mt-3">
+        {% if current == total %}Finalizar{% else %}Próxima{% endif %}
+    </button>
 </form>
+
+<script>
+let time = 60 * 60;
+
+setInterval(() => {
+    const m = Math.floor(time / 60);
+    const s = time % 60;
+    document.getElementById("timer").innerText =
+        `${m}:${s.toString().padStart(2,'0')}`;
+    time--;
+    if (time <= 0) document.getElementById("quizForm").submit();
+}, 1000);
+</script>
 
 {% endblock %}

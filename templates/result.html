@@ -1,11 +1,38 @@
 {% extends "base.html" %}
 {% block content %}
 
-<div class="card p-5 text-center">
-    <h2>Resultado</h2>
-    <h1 class="text-success">{{ score }}/{{ total }}</h1>
+<div class="card p-4">
+    <h3 class="text-center">Resultado Final</h3>
 
-    <a href="/" class="btn btn-primary mt-3">Voltar ao início</a>
+    <div class="d-grid gap-2 mb-3">
+        <button class="btn btn-success">
+            ✅ Acertos: {{ score }} / {{ total }} ({{ percentage }}%)
+        </button>
+
+        <button class="btn btn-warning">
+            ⏱ Tempo gasto: {{ time_spent }}
+        </button>
+    </div>
+
+    <hr>
+
+    {% for r in results %}
+        <div class="mb-3">
+            <strong>{{ r.question }}</strong><br>
+
+            {% if r.status %}
+                <span class="text-success">✔ Correto</span>
+            {% else %}
+                <span class="text-danger">✘ Errado</span><br>
+                <strong>Correta:</strong> {{ r.correct }}
+            {% endif %}
+
+            <p><strong>Explicação:</strong> {{ r.explanation }}</p>
+        </div>
+        <hr>
+    {% endfor %}
+
+    <a href="/" class="btn btn-primary w-100">Voltar ao início</a>
 </div>
 
 {% endblock %}

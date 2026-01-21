@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h3>Administração</h3>
+
+<a href="/add" class="btn btn-success mb-3">➕ Nova Pergunta</a>
+
+<table class="table table-dark table-striped">
+    <tr>
+        <th>ID</th>
+        <th>Pergunta</th>
+        <th>Ações</th>
+    </tr>
+
+    {% for q in questions %}
+    <tr>
+        <td>{{ q[0] }}</td>
+        <td>{{ q[1][:80] }}</td>
+        <td>
+            <a href="/edit/{{ q[0] }}" class="btn btn-warning btn-sm">Editar</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

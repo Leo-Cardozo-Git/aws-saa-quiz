@@ -1,37 +1,17 @@
 {% extends "base.html" %}
 {% block content %}
 
-<div class="card p-4">
-    <h3>Nova Pergunta</h3>
+<h3>Nova Pergunta</h3>
 
-    <form method="post" class="mt-3">
-        <div class="mb-3">
-            <label>Pergunta</label>
-            <input class="form-control" name="question" required>
-        </div>
-
-        <div class="row">
-            <div class="col-md-6 mb-2">
-                <input class="form-control" name="a" placeholder="Alternativa A" required>
-            </div>
-            <div class="col-md-6 mb-2">
-                <input class="form-control" name="b" placeholder="Alternativa B" required>
-            </div>
-            <div class="col-md-6 mb-2">
-                <input class="form-control" name="c" placeholder="Alternativa C" required>
-            </div>
-            <div class="col-md-6 mb-2">
-                <input class="form-control" name="d" placeholder="Alternativa D" required>
-            </div>
-        </div>
-
-        <div class="mb-3">
-            <label>Resposta correta (a, b, c ou d)</label>
-            <input class="form-control" name="correct" required>
-        </div>
-
-        <button class="btn btn-primary">Salvar</button>
-    </form>
-</div>
+<form method="post">
+    <input class="form-control mb-2" name="question" placeholder="Pergunta" required>
+    <input class="form-control mb-2" name="a" placeholder="Alternativa A" required>
+    <input class="form-control mb-2" name="b" placeholder="Alternativa B" required>
+    <input class="form-control mb-2" name="c" placeholder="Alternativa C" required>
+    <input class="form-control mb-2" name="d" placeholder="Alternativa D" required>
+    <input class="form-control mb-2" name="correct" placeholder="Resposta correta (a/b/c/d)" required>
+    <textarea class="form-control mb-2" name="explanation" placeholder="Explicação" required></textarea>
+    <button class="btn btn-success">Salvar</button>
+</form>
 
 {% endblock %}
